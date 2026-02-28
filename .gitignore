@@ -1,0 +1,16 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+env/
+venv/
+
+# Data
+dataset.csv
+dataset_cleaned.csv
+
+# IDEs
+.vscode/
+.idea/
+.DS_Store

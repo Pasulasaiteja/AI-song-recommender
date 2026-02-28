@@ -1,7 +1,9 @@
+import os
 import pandas as pd
 
-INPUT_FILE = r"c:\Users\pasul\OneDrive\Documents\music re using ai\dataset.csv"
-OUTPUT_FILE = r"c:\Users\pasul\OneDrive\Documents\music re using ai\dataset_cleaned.csv"
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+INPUT_FILE = os.path.join(BASE_DIR, "dataset.csv")
+OUTPUT_FILE = os.path.join(BASE_DIR, "dataset_cleaned.csv")
 
 print("Loading dataset...")
 df = pd.read_csv(INPUT_FILE)

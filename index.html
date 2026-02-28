@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VibeMatch AI — Music Recommendations</title>
+  <meta name="description" content="AI-powered music recommendations based on your favourite songs or vibe." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ═══════════════════════════ NAV ═══════════════════════════ -->
+  <nav class="navbar">
+    <div class="nav-logo">
+      <span class="logo-dot"></span>
+      VibeMatch<span class="accent">AI</span>
+    </div>
+    <div class="nav-links">
+      <button class="nav-btn active" data-page="home" id="nav-home">Home</button>
+      <button class="nav-btn" data-page="explore" id="nav-explore">Explore Vibe</button>
+    </div>
+    <div class="nav-status">
+      <span class="status-dot" id="status-dot"></span>
+      <span id="status-text">Connecting…</span>
+    </div>
+  </nav>
+
+  <!-- ═══════════════════════════ HOME PAGE ═══════════════════════════ -->
+  <section class="page active" id="page-home">
+
+    <!-- Hero -->
+    <div class="hero">
+      <div class="hero-glow"></div>
+      <p class="hero-tag">AI-Powered Music Intelligence</p>
+      <h1 class="hero-title">Find Your Next<br /><span class="accent">Sonic Universe</span></h1>
+      <p class="hero-sub">Enter any song — our engine maps its audio DNA and surfaces tracks with the same sonic soul.</p>
+
+      <!-- Search box -->
+      <div class="search-card" id="search-card">
+        <div class="search-row">
+          <div class="input-group">
+            <label for="song-input">Song Name</label>
+            <input id="song-input" type="text" placeholder="e.g. Blinding Lights" autocomplete="off" />
+          </div>
+          <div class="input-group">
+            <label for="artist-input">Artist <span class="optional">(optional)</span></label>
+            <input id="artist-input" type="text" placeholder="e.g. The Weeknd" autocomplete="off" />
+          </div>
+          <div class="input-group narrow">
+            <label for="n-input">Results</label>
+            <input id="n-input" type="number" value="10" min="1" max="50" />
+          </div>
+        </div>
+        <button class="btn-primary" id="search-btn">
+          <span class="btn-icon">⚡</span> Find Similar Songs
+        </button>
+      </div>
+    </div>
+
+    <!-- Results Area -->
+    <div class="results-section" id="results-section" style="display:none">
+      <div class="results-header">
+        <div>
+          <h2 class="results-title">Recommendations</h2>
+          <p class="results-sub" id="results-sub"></p>
+        </div>
+        <button class="btn-ghost" id="clear-btn">✕ Clear</button>
+      </div>
+      <div class="cards-grid" id="cards-grid"></div>
+    </div>
+
+    <!-- Error banner -->
+    <div class="error-banner" id="error-banner" style="display:none">
+      <span id="error-msg"></span>
+    </div>
+
+  </section>
+
+  <!-- ═══════════════════════════ EXPLORE PAGE ═══════════════════════════ -->
+  <section class="page" id="page-explore">
+
+    <div class="hero small">
+      <div class="hero-glow"></div>
+      <p class="hero-tag">Vibe Engine</p>
+      <h1 class="hero-title">Explore by <span class="accent">Vibe</span></h1>
+      <p class="hero-sub">Dial in your mood — our engine finds songs that match your exact energy.</p>
+    </div>
+
+    <div class="vibe-panel">
+      <!-- Genre selector -->
+      <div class="vibe-section">
+        <h3 class="vibe-label">Genre <span class="optional">(optional)</span></h3>
+        <div class="genre-grid" id="genre-grid">
+          <div class="genre-loading">Loading genres…</div>
+        </div>
+      </div>
+
+      <!-- Sliders -->
+      <div class="vibe-section">
+        <h3 class="vibe-label">Audio Fingerprint</h3>
+        <div class="sliders-grid">
+
+          <div class="slider-item">
+            <div class="slider-header">
+              <span>Danceability</span>
+              <span class="slider-val" id="val-dance">0.50</span>
+            </div>
+            <p class="slider-desc">How groovy & rhythm-driven the song feels</p>
+            <input type="range" id="slider-dance" min="0" max="1" step="0.01" value="0.5" />
+            <div class="slider-ends"><span>Chill</span><span>Dance Floor</span></div>
+          </div>
+
+          <div class="slider-item">
+            <div class="slider-header">
+              <span>Energy</span>
+              <span class="slider-val" id="val-energy">0.50</span>
+            </div>
+            <p class="slider-desc">Intensity and power of the track</p>
+            <input type="range" id="slider-energy" min="0" max="1" step="0.01" value="0.5" />
+            <div class="slider-ends"><span>Mellow</span><span>Intense</span></div>
+          </div>
+
+          <div class="slider-item">
+            <div class="slider-header">
+              <span>Tempo</span>
+              <span class="slider-val" id="val-tempo">0.50</span>
+            </div>
+            <p class="slider-desc">Speed of the track (BPM range)</p>
+            <input type="range" id="slider-tempo" min="0" max="1" step="0.01" value="0.5" />
+            <div class="slider-ends"><span>Slow</span><span>Fast</span></div>
+          </div>
+
+          <div class="slider-item">
+            <div class="slider-header">
+              <span>Instrumentalness</span>
+              <span class="slider-val" id="val-instr">0.00</span>
+            </div>
+            <p class="slider-desc">Vocals vs purely instrumental</p>
+            <input type="range" id="slider-instr" min="0" max="1" step="0.01" value="0" />
+            <div class="slider-ends"><span>Vocals</span><span>Instrumental</span></div>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="vibe-actions">
+        <div class="input-group narrow">
+          <label for="vibe-n">Results</label>
+          <input id="vibe-n" type="number" value="10" min="1" max="50" />
+        </div>
+        <button class="btn-primary" id="vibe-btn">
+          <span class="btn-icon">🎯</span> Match My Vibe
+        </button>
+      </div>
+    </div>
+
+    <!-- Vibe Results -->
+    <div class="results-section" id="vibe-results-section" style="display:none">
+      <div class="results-header">
+        <div>
+          <h2 class="results-title">Your Vibe Matches</h2>
+          <p class="results-sub" id="vibe-results-sub"></p>
+        </div>
+        <button class="btn-ghost" id="vibe-clear-btn">✕ Clear</button>
+      </div>
+      <div class="cards-grid" id="vibe-cards-grid"></div>
+    </div>
+
+    <div class="error-banner" id="vibe-error-banner" style="display:none">
+      <span id="vibe-error-msg"></span>
+    </div>
+
+  </section>
+
+  <!-- Loading overlay -->
+  <div class="loading-overlay" id="loading-overlay" style="display:none">
+    <div class="spinner"></div>
+    <p>Analyzing audio DNA…</p>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

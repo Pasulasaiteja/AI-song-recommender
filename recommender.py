@@ -7,10 +7,14 @@ from sklearn.metrics.pairwise import cosine_similarity
 # Force UTF-8 output so non-Latin characters in song/artist names don't crash on Windows
 sys.stdout.reconfigure(encoding="utf-8")
 
+import os
 # ─────────────────────────────────────────
 # 1. LOAD DATA
 # ─────────────────────────────────────────
-df = pd.read_csv(r"c:\Users\pasul\OneDrive\Documents\music re using ai\dataset_cleaned.csv")
+# Use relative path for portability
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+DATA_PATH = os.path.join(BASE_DIR, "dataset_cleaned.csv")
+df = pd.read_csv(DATA_PATH)
 
 # ─────────────────────────────────────────
 # 2. DEFINE AUDIO FEATURE COLUMNS
